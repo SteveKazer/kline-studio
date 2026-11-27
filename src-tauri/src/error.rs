@@ -18,7 +18,7 @@ pub enum AppError {
 
 // 让错误能安全地穿过 Tauri 边界：前端只拿到字符串，不暴露内部细节
 impl serde::Serialize for AppError {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
     {
